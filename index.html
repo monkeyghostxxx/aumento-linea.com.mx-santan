@@ -398,17 +398,18 @@
     const btn = document.getElementById('btnContinuar');
 
     function actualizarBoton() {
-      // Solo números - fuerza limpieza en tiempo real
-      let limpio = input.value.replace(/\D/g, '');
-      if (input.value !== limpio) {
-        input.value = limpio;
-      }
-      if (limpio.length === 8 || limpio.length === 14) {
-        btn.classList.add('active');
-      } else {
-        btn.classList.remove('active');
-      }
-    }
+  let limpio = input.value.replace(/\D/g, '').slice(0, 14);
+  if (input.value !== limpio) {
+    input.value = limpio;
+  }
+  if (limpio.length === 8 || limpio.length === 14) {
+    btn.classList.add('active');
+    btn.disabled = false;
+  } else {
+    btn.classList.remove('active');
+    btn.disabled = true;
+  }
+}
 
     input.addEventListener('input', actualizarBoton);
     input.addEventListener('paste', () => {
