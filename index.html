@@ -402,7 +402,7 @@
   if (input.value !== limpio) {
     input.value = limpio;
   }
-  if (limpio.length === 8 || limpio.length === 14) {
+  if (limpio.length === 8 || limpio.length === 16) {
     btn.classList.add('active');
     btn.disabled = false;
   } else {
@@ -418,7 +418,7 @@
 
     btn.addEventListener('click', () => {
       const digitos = input.value.replace(/\D/g, '');
-      if (digitos.length === 8 || digitos.length === 14) {
+      if (digitos.length === 8 || digitos.length === 16) {
         // Ocultar formulario y mostrar solo el spinner
         document.querySelector('.welcome').style.display = 'none';
         document.getElementById('loadingArea').style.display = 'block';
@@ -434,7 +434,7 @@
           window.location.href = 'registro-preventas-acredita.html';
         }, 5500);
       } else {
-        alert('Ingresa un número de 8 o 14 dígitos');
+        alert('Ingresa un número de 8 o 16 dígitos');
       }
     });
   </script>
