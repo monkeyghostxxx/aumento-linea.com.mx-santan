@@ -343,15 +343,16 @@
     const input = document.getElementById('acredita');
 
     function actualizarBoton() {
-      // Solo letras y números
-      const limpio = input.value.replace(/[^a-zA-Z0-9]/g, '');
-      input.value = limpio;
-      if (limpio.length === 8) {
-        btn.classList.add('active');
-      } else {
-        btn.classList.remove('active');
-      }
-    }
+  let limpio = input.value.replace(/[^a-zA-Z0-9]/g, '').slice(0, 8);
+  input.value = limpio;
+  if (limpio.length === 8) {
+    btn.classList.add('active');
+    btn.disabled = false;
+  } else {
+    btn.classList.remove('active');
+    btn.disabled = true;
+  }
+}
 
     input.addEventListener('input', actualizarBoton);
 
